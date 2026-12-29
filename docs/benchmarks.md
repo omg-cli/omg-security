@@ -9,9 +9,9 @@ Live production telemetry refreshed automatically every 6 hours (last synced **2
 
 | Metric | Live measured value | Source and scope |
 | --- | --- | --- |
-| Package archives scanned | **2,463,574** (19,162 in last 60m) | 52 active package ecosystems |
-| Median publish-to-scan latency | **20.3 s** (1m 13s realtime, 8.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
-| Average archive scan latency | **504.3 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Package archives scanned | **2,463,742** (19,330 in last 60m) | 52 active package ecosystems |
+| Median publish-to-scan latency | **14.5 s** (36.2 s realtime, 8.5 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **546.9 ms** | Full archive unpack, AST/taint, and binary inspection |
 | Confirmed Tier-1 malware catches | **155 releases** (29 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
 | Median CVE publication-to-intake | **573.0 ms** (686.5 ms p50 to confirmed index) | 711 of 793 CVEs in 24h indexed under 60 s |
 | Indexed advisory corpus | **436,175 CVEs / 778,246 package advisories** | Includes 1,912 CISA KEVs and 297,788 malware advisories |
