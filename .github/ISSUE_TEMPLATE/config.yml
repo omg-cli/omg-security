@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security Vulnerability Disclosure (Private)
+    url: https://security.getomg.dev/.well-known/security.txt
+    about: Report vulnerabilities in security.getomg.dev privately to security@getomg.dev.
+  - name: Live Firehose and Status
+    url: https://security.getomg.dev/firehose
+    about: Inspect live package scans, pre-advisory catches, and system SLA status.
+  - name: API Documentation and Playground
+    url: https://security.getomg.dev/docs/
+    about: Browse REST API references, OpenAPI 3.1 schema, and MCP setup guides.

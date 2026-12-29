@@ -1,0 +1,51 @@
+name: False positive report
+description: Report a legitimate package that was mistakenly flagged by OMG Security.
+title: "[FP]: "
+labels: ["false-positive", "triage"]
+body:
+  - type: dropdown
+    id: ecosystem
+    attributes:
+      label: Ecosystem
+      options:
+        - npm
+        - pypi
+        - cargo
+        - go
+        - nuget
+        - maven
+        - rubygems
+        - packagist
+        - huggingface
+        - vscode
+        - openvsx
+        - githubactions
+        - Other (specify below)
+    validations:
+      required: true
+  - type: input
+    id: package
+    attributes:
+      label: Package name and version
+      placeholder: "example-cli@1.2.3"
+    validations:
+      required: true
+  - type: input
+    id: sha256
+    attributes:
+      label: Archive SHA-256 (optional)
+      placeholder: "64-character hex digest from API response or firehose"
+  - type: input
+    id: repo_url
+    attributes:
+      label: Source repository URL
+      placeholder: "https://github.com/org/repo"
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Why this release is benign
+      description: Explain what the flagged script, binary, or endpoint does in normal operation.
+    validations:
+      required: true

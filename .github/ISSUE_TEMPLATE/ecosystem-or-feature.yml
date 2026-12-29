@@ -1,0 +1,24 @@
+name: Ecosystem, MCP, or feature request
+description: Request a new package ecosystem, MCP tool capability, or client setup guide.
+title: "[Request]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - New package ecosystem
+        - Remote MCP server or tool
+        - Public REST API
+        - CLI or CI integration
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: summary
+    attributes:
+      label: What would you like added?
+      description: Include the registry URL, MCP client name, or workflow use case.
+    validations:
+      required: true
