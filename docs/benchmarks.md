@@ -2,7 +2,39 @@
 
 Every performance metric published by OMG Security is backed by live production telemetry or third-party advisory timestamps. Nothing is synthetic or cherry-picked from offline toy corpora.
 
-## Snapshot summary (2026-12-29 17:37 UTC)
+## Live rolling telemetry
+
+<!-- OMG-LIVE-METRICS:START -->
+Live production telemetry refreshed automatically every 6 hours (last synced **2026-12-29 17:49 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
+
+| Metric | Live measured value | Source and scope |
+| --- | --- | --- |
+| Package archives scanned | **2,463,574** (19,162 in last 60m) | 52 active package ecosystems |
+| Median publish-to-scan latency | **20.3 s** (1m 13s realtime, 8.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **504.3 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Confirmed Tier-1 malware catches | **155 releases** (29 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
+| Median CVE publication-to-intake | **573.0 ms** (686.5 ms p50 to confirmed index) | 711 of 793 CVEs in 24h indexed under 60 s |
+| Indexed advisory corpus | **436,175 CVEs / 778,246 package advisories** | Includes 1,912 CISA KEVs and 297,788 malware advisories |
+<!-- OMG-LIVE-METRICS:END -->
+
+## Latest OSV and GHSA confirmed catches
+
+<!-- OMG-LATEST-CONFIRMED:START -->
+| Package | Ecosystem | Scan time | Detected (UTC) | Third-party advisory | Public receipt |
+| --- | --- | --- | --- | --- | --- |
+| `@emilgroup/discount-sdk@1.14.1-beta.31` | npm | `77.4 ms` | 2026-12-29 17:05 UTC | [MAL-2026-2074](https://osv.dev/vulnerability/MAL-2026-2074) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40emilgroup%2Fdiscount-sdk&version=1.14.1-beta.31) |
+| `cintaa-baileys@3.5.2` (14 versions) | npm | `243.4 ms` | 2026-12-29 15:05 UTC | [GHSA-5rjp-5vfc-x5cx](https://osv.dev/vulnerability/GHSA-5rjp-5vfc-x5cx) | [Timestamped X post](https://x.com/PyRo1121/status/2137416117937471792) |
+| `supunfernando-bail@0.0.31` (7 versions) | npm | `15.56 s` | 2026-12-29 03:47 UTC | [MAL-2026-22364](https://osv.dev/vulnerability/MAL-2026-22364) | [Timestamped X post](https://x.com/PyRo1121/status/2136970546642358358) |
+| `ebay-order-management-python-sdk@0.0.2` (2 versions) | pypi | `18.7 ms` | 2026-12-28 18:46 UTC | [MAL-2026-22410](https://osv.dev/vulnerability/MAL-2026-22410) | [Timestamped X post](https://x.com/PyRo1121/status/2137905725334860023) |
+| `aster-img@1.4.9` (8 versions) | npm | `308.9 ms` | 2026-12-28 18:09 UTC | [MAL-2026-22402](https://osv.dev/vulnerability/MAL-2026-22402) | [Timestamped X post](https://x.com/PyRo1121/status/2137611342823448723) |
+| `aster-img-bin@1.4.8` (2 versions) | npm | `4.34 ms` | 2026-12-28 18:08 UTC | [MAL-2026-22403](https://osv.dev/vulnerability/MAL-2026-22403) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=aster-img-bin&version=1.4.8) |
+| `aster-img-config@1.0.1` (2 versions) | npm | `1.20 ms` | 2026-12-28 17:52 UTC | [MAL-2026-22404](https://osv.dev/vulnerability/MAL-2026-22404) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=aster-img-config&version=1.0.1) |
+| `ya-dlsc0rd@0.1.0` | pypi | `37.3 ms` | 2026-12-28 11:20 UTC | [MAL-2026-22382](https://osv.dev/vulnerability/MAL-2026-22382) | [Timestamped X post](https://x.com/PyRo1121/status/2137509419575312861) |
+| `@xsat34/baileys@7.0.2` | npm | `1.83 s` | 2026-12-28 10:53 UTC | [MAL-2026-22384](https://osv.dev/vulnerability/MAL-2026-22384) | [Timestamped X post](https://x.com/PyRo1121/status/2137504174543610169) |
+| `@xsat34/libsignal@2.0.1` | npm | `104.4 ms` | 2026-12-28 10:50 UTC | [GHSA-j7h4-rfc4-gp6p](https://osv.dev/vulnerability/GHSA-j7h4-rfc4-gp6p) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40xsat34%2Flibsignal&version=2.0.1) |
+<!-- OMG-LATEST-CONFIRMED:END -->
+
+## Launch benchmark snapshot (2026-12-29 17:37 UTC)
 
 ### 1. Firehose throughput and static scan latency
 

@@ -14,18 +14,39 @@ Pre-CVE supply-chain malware detection across 52 package ecosystems, sub-second 
 
 ## Measured production speed
 
-All numbers below come from live production telemetry as of **2026-12-29 17:37 UTC**. You can verify live inventory and indexing latency directly at [`https://security.getomg.dev/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics) and [`https://security.getomg.dev/proof`](https://security.getomg.dev/proof).
+<!-- OMG-LIVE-METRICS:START -->
+Live production telemetry refreshed automatically every 6 hours (last synced **2026-12-29 17:49 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
 
-| Metric | Measured value | Scope and source |
+| Metric | Live measured value | Source and scope |
 | --- | --- | --- |
-| Package archives scanned | **2,458,815** | 52 ecosystems, 2026-12-23 to 2026-12-29 (~5.8 days) |
-| Median static archive scan | **42.1 ms** | Zero-storage Rust AST, taint, and YARA-X pipeline |
-| Median publish-to-scan latency | **10.3 s** | Real-time registries (npm, PyPI, Cargo, RubyGems, NuGet, Packagist, Hex) |
-| Fastest confirmed malware catch | **1 s** after publish (`0.76 ms` scan) | `npm:aster-img-config@1.0.0` (`MAL-2026-22404`) |
-| Longest verified pre-OSV lead time | **15h 48m** ahead of OSV | `npm:apmixbot@1.0.1` (`MAL-2026-22386`) |
-| Median CVE publication-to-intake | **579 ms** | 792 CVEs published in 24h (`688 ms` p50 to confirmed index) |
-| Indexed advisories | **436,173 CVEs / 871,996 OSV** | Includes 1,912 CISA KEVs and 296,751 malware advisories |
-| Confirmed Tier-1 malware catches | **155 releases (71 packages)** | 62 distinct OSV and GHSA advisories confirmed in 6 days |
+| Package archives scanned | **2,463,574** (19,162 in last 60m) | 52 active package ecosystems |
+| Median publish-to-scan latency | **20.3 s** (1m 13s realtime, 8.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **504.3 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Confirmed Tier-1 malware catches | **155 releases** (29 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
+| Median CVE publication-to-intake | **573.0 ms** (686.5 ms p50 to confirmed index) | 711 of 793 CVEs in 24h indexed under 60 s |
+| Indexed advisory corpus | **436,175 CVEs / 778,246 package advisories** | Includes 1,912 CISA KEVs and 297,788 malware advisories |
+<!-- OMG-LIVE-METRICS:END -->
+
+---
+
+## Latest third-party confirmed detections
+
+Automatically synced every 6 hours with releases confirmed by OSV or GHSA advisories. Live pre-advisory catches appear seconds after publish on [`https://security.getomg.dev/firehose`](https://security.getomg.dev/firehose).
+
+<!-- OMG-LATEST-CONFIRMED:START -->
+| Package | Ecosystem | Scan time | Detected (UTC) | Third-party advisory | Public receipt |
+| --- | --- | --- | --- | --- | --- |
+| `@emilgroup/discount-sdk@1.14.1-beta.31` | npm | `77.4 ms` | 2026-12-29 17:05 UTC | [MAL-2026-2074](https://osv.dev/vulnerability/MAL-2026-2074) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40emilgroup%2Fdiscount-sdk&version=1.14.1-beta.31) |
+| `cintaa-baileys@3.5.2` (14 versions) | npm | `243.4 ms` | 2026-12-29 15:05 UTC | [GHSA-5rjp-5vfc-x5cx](https://osv.dev/vulnerability/GHSA-5rjp-5vfc-x5cx) | [Timestamped X post](https://x.com/PyRo1121/status/2137416117937471792) |
+| `supunfernando-bail@0.0.31` (7 versions) | npm | `15.56 s` | 2026-12-29 03:47 UTC | [MAL-2026-22364](https://osv.dev/vulnerability/MAL-2026-22364) | [Timestamped X post](https://x.com/PyRo1121/status/2136970546642358358) |
+| `ebay-order-management-python-sdk@0.0.2` (2 versions) | pypi | `18.7 ms` | 2026-12-28 18:46 UTC | [MAL-2026-22410](https://osv.dev/vulnerability/MAL-2026-22410) | [Timestamped X post](https://x.com/PyRo1121/status/2137905725334860023) |
+| `aster-img@1.4.9` (8 versions) | npm | `308.9 ms` | 2026-12-28 18:09 UTC | [MAL-2026-22402](https://osv.dev/vulnerability/MAL-2026-22402) | [Timestamped X post](https://x.com/PyRo1121/status/2137611342823448723) |
+| `aster-img-bin@1.4.8` (2 versions) | npm | `4.34 ms` | 2026-12-28 18:08 UTC | [MAL-2026-22403](https://osv.dev/vulnerability/MAL-2026-22403) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=aster-img-bin&version=1.4.8) |
+| `aster-img-config@1.0.1` (2 versions) | npm | `1.20 ms` | 2026-12-28 17:52 UTC | [MAL-2026-22404](https://osv.dev/vulnerability/MAL-2026-22404) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=aster-img-config&version=1.0.1) |
+| `ya-dlsc0rd@0.1.0` | pypi | `37.3 ms` | 2026-12-28 11:20 UTC | [MAL-2026-22382](https://osv.dev/vulnerability/MAL-2026-22382) | [Timestamped X post](https://x.com/PyRo1121/status/2137509419575312861) |
+| `@xsat34/baileys@7.0.2` | npm | `1.83 s` | 2026-12-28 10:53 UTC | [MAL-2026-22384](https://osv.dev/vulnerability/MAL-2026-22384) | [Timestamped X post](https://x.com/PyRo1121/status/2137504174543610169) |
+| `@xsat34/libsignal@2.0.1` | npm | `104.4 ms` | 2026-12-28 10:50 UTC | [GHSA-j7h4-rfc4-gp6p](https://osv.dev/vulnerability/GHSA-j7h4-rfc4-gp6p) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40xsat34%2Flibsignal&version=2.0.1) |
+<!-- OMG-LATEST-CONFIRMED:END -->
 
 ---
 

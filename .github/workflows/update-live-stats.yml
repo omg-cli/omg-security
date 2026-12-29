@@ -1,0 +1,45 @@
+name: Sync live OMG Security stats
+
+on:
+  schedule:
+    - cron: '15 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-live-omg-stats
+  cancel-in-progress: false
+
+jobs:
+  sync-stats:
+    if: github.repository == 'omg-cli/omg-security' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Run updater self-test
+        run: node scripts/update-live-stats.mjs --self-test
+
+      - name: Fetch live public metrics and confirmed catches
+        run: node scripts/update-live-stats.mjs
+
+      - name: Commit and push updated stats if changed
+        run: |
+          if git diff --quiet -- README.md docs/benchmarks.md; then
+            echo "No stat changes to commit."
+            exit 0
+          fi
+          git config user.name "omg-security-bot"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md docs/benchmarks.md
+          git commit -m "chore(stats): refresh live firehose metrics and confirmed detections"
+          git push origin HEAD:main
