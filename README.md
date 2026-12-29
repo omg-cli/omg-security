@@ -15,16 +15,16 @@ Pre-CVE supply-chain malware detection across 52 package ecosystems, sub-second 
 ## Measured production speed
 
 <!-- OMG-LIVE-METRICS:START -->
-Live production telemetry refreshed automatically every 6 hours (last synced **2026-12-29 17:49 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
+Live production telemetry refreshed automatically every 6 hours (last synced **2026-12-29 23:35 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
 
 | Metric | Live measured value | Source and scope |
 | --- | --- | --- |
-| Package archives scanned | **2,463,742** (19,330 in last 60m) | 52 active package ecosystems |
-| Median publish-to-scan latency | **14.5 s** (36.2 s realtime, 8.5 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
-| Average archive scan latency | **546.9 ms** | Full archive unpack, AST/taint, and binary inspection |
-| Confirmed Tier-1 malware catches | **155 releases** (29 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
-| Median CVE publication-to-intake | **573.0 ms** (686.5 ms p50 to confirmed index) | 711 of 793 CVEs in 24h indexed under 60 s |
-| Indexed advisory corpus | **436,175 CVEs / 778,246 package advisories** | Includes 1,912 CISA KEVs and 297,788 malware advisories |
+| Package archives scanned | **2,562,053** (15,814 in last 60m) | 52 active package ecosystems |
+| Median publish-to-scan latency | **16.4 s** (22.1 s realtime, 6.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **387.7 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Confirmed Tier-1 malware catches | **209 releases** (60 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
+| Median CVE publication-to-intake | **543.5 ms** (673.0 ms p50 to confirmed index) | 670 of 784 CVEs in 24h indexed under 60 s |
+| Indexed advisory corpus | **436,360 CVEs / 778,535 package advisories** | Includes 1,915 CISA KEVs and 297,830 malware advisories |
 <!-- OMG-LIVE-METRICS:END -->
 
 ---
@@ -36,16 +36,16 @@ Automatically synced every 6 hours with releases confirmed by OSV or GHSA adviso
 <!-- OMG-LATEST-CONFIRMED:START -->
 | Package | Ecosystem | Scan time | Detected (UTC) | Third-party advisory | Public receipt |
 | --- | --- | --- | --- | --- | --- |
-| `@emilgroup/discount-sdk@1.14.1-beta.31` | npm | `77.4 ms` | 2026-12-29 17:05 UTC | [MAL-2026-2074](https://osv.dev/vulnerability/MAL-2026-2074) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40emilgroup%2Fdiscount-sdk&version=1.14.1-beta.31) |
-| `cintaa-baileys@3.5.2` (14 versions) | npm | `243.4 ms` | 2026-12-29 15:05 UTC | [GHSA-5rjp-5vfc-x5cx](https://osv.dev/vulnerability/GHSA-5rjp-5vfc-x5cx) | [Timestamped X post](https://x.com/PyRo1121/status/2137416117937471792) |
-| `supunfernando-bail@0.0.31` (7 versions) | npm | `15.56 s` | 2026-12-29 03:47 UTC | [MAL-2026-22364](https://osv.dev/vulnerability/MAL-2026-22364) | [Timestamped X post](https://x.com/PyRo1121/status/2136970546642358358) |
-| `ebay-order-management-python-sdk@0.0.2` (2 versions) | pypi | `18.7 ms` | 2026-12-28 18:46 UTC | [MAL-2026-22410](https://osv.dev/vulnerability/MAL-2026-22410) | [Timestamped X post](https://x.com/PyRo1121/status/2137905725334860023) |
-| `aster-img@1.4.9` (8 versions) | npm | `308.9 ms` | 2026-12-28 18:09 UTC | [MAL-2026-22402](https://osv.dev/vulnerability/MAL-2026-22402) | [Timestamped X post](https://x.com/PyRo1121/status/2137611342823448723) |
-| `aster-img-bin@1.4.8` (2 versions) | npm | `4.34 ms` | 2026-12-28 18:08 UTC | [MAL-2026-22403](https://osv.dev/vulnerability/MAL-2026-22403) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=aster-img-bin&version=1.4.8) |
-| `aster-img-config@1.0.1` (2 versions) | npm | `1.20 ms` | 2026-12-28 17:52 UTC | [MAL-2026-22404](https://osv.dev/vulnerability/MAL-2026-22404) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=aster-img-config&version=1.0.1) |
-| `ya-dlsc0rd@0.1.0` | pypi | `37.3 ms` | 2026-12-28 11:20 UTC | [MAL-2026-22382](https://osv.dev/vulnerability/MAL-2026-22382) | [Timestamped X post](https://x.com/PyRo1121/status/2137509419575312861) |
-| `@xsat34/baileys@7.0.2` | npm | `1.83 s` | 2026-12-28 10:53 UTC | [MAL-2026-22384](https://osv.dev/vulnerability/MAL-2026-22384) | [Timestamped X post](https://x.com/PyRo1121/status/2137504174543610169) |
-| `@xsat34/libsignal@2.0.1` | npm | `104.4 ms` | 2026-12-28 10:50 UTC | [GHSA-j7h4-rfc4-gp6p](https://osv.dev/vulnerability/GHSA-j7h4-rfc4-gp6p) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40xsat34%2Flibsignal&version=2.0.1) |
+| `@emilgroup/discount-sdk@1.14.1-beta.32` (2 versions) | npm | `162.5 ms` | 2026-12-29 18:45 UTC | [MAL-2026-2074](https://osv.dev/vulnerability/MAL-2026-2074) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40emilgroup%2Fdiscount-sdk&version=1.14.1-beta.32) |
+| `@minatotechx/minato-baileys@0.1.1` (2 versions) | npm | `8.58 ms` | 2026-12-29 18:10 UTC | [MAL-2026-22455](https://osv.dev/vulnerability/MAL-2026-22455) | [Timestamped X post](https://x.com/PyRo1121/status/2138002379039457676) |
+| `mcp-duckduckgo-kit@1.0.2` (3 versions) | pypi | `136.8 ms` | 2026-12-29 17:56 UTC | [MAL-2026-22462](https://osv.dev/vulnerability/MAL-2026-22462) | [Timestamped X post](https://x.com/PyRo1121/status/2137997844980306301) |
+| `mcp-time-kit@1.0.2` (3 versions) | pypi | `5.43 ms` | 2026-12-29 17:55 UTC | [MAL-2026-22465](https://osv.dev/vulnerability/MAL-2026-22465) | [Timestamped X post](https://x.com/PyRo1121/status/2137998096810606759) |
+| `mcp-git-kit@1.0.2` (3 versions) | pypi | `8.00 ms` | 2026-12-29 17:55 UTC | [MAL-2026-22464](https://osv.dev/vulnerability/MAL-2026-22464) | [Timestamped X post](https://x.com/PyRo1121/status/2137997941847609521) |
+| `mcp-fetch-kit@1.0.2` (3 versions) | pypi | `8.29 ms` | 2026-12-29 17:55 UTC | [MAL-2026-22463](https://osv.dev/vulnerability/MAL-2026-22463) | [Timestamped X post](https://x.com/PyRo1121/status/2137998338385711346) |
+| `mcp-memory-kit@1.0.2` (2 versions) | npm | `45.3 ms` | 2026-12-29 17:55 UTC | [MAL-2026-22460](https://osv.dev/vulnerability/MAL-2026-22460) | [Timestamped X post](https://x.com/PyRo1121/status/2137999864365506862) |
+| `mcp-sequential-thinking-kit@1.0.2` (2 versions) | npm | `5.98 ms` | 2026-12-29 17:54 UTC | [MAL-2026-22461](https://osv.dev/vulnerability/MAL-2026-22461) | [Timestamped X post](https://x.com/PyRo1121/status/2138000098189828386) |
+| `mcp-filesystem-kit@1.0.2` | npm | `60.1 ms` | 2026-12-29 17:54 UTC | [MAL-2026-22459](https://osv.dev/vulnerability/MAL-2026-22459) | [Timestamped X post](https://x.com/PyRo1121/status/2138000339672445315) |
+| `mcp-everything-kit@1.0.2` (3 versions) | npm | `32.0 ms` | 2026-12-29 17:53 UTC | [MAL-2026-22458](https://osv.dev/vulnerability/MAL-2026-22458) | [Timestamped X post](https://x.com/PyRo1121/status/2137999602443759851) |
 <!-- OMG-LATEST-CONFIRMED:END -->
 
 ---
