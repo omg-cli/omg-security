@@ -15,16 +15,16 @@ Pre-CVE supply-chain malware detection across 52 package ecosystems, sub-second 
 ## Measured production speed
 
 <!-- OMG-LIVE-METRICS:START -->
-Live production telemetry refreshed automatically every 6 hours (last synced **2026-12-31 06:16 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
+Live production telemetry refreshed automatically every 6 hours (last synced **2026-12-31 19:49 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
 
 | Metric | Live measured value | Source and scope |
 | --- | --- | --- |
-| Package archives scanned | **3,154,867** (29,648 in last 60m) | 63 active package ecosystems |
-| Median publish-to-scan latency | **56.2 s** (53.3 s realtime, 14.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
-| Average archive scan latency | **150.1 ms** | Full archive unpack, AST/taint, and binary inspection |
-| Confirmed Tier-1 malware catches | **247 releases** (39 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
-| Median CVE publication-to-intake | **1.16 s** (1.39 s p50 to confirmed index) | 387 of 472 CVEs in 24h indexed under 60 s |
-| Indexed advisory corpus | **436,982 CVEs / 780,881 package advisories** | Includes 1,923 CISA KEVs and 297,912 malware advisories |
+| Package archives scanned | **3,536,177** (24,717 in last 60m) | 63 active package ecosystems |
+| Median publish-to-scan latency | **14.2 s** (15.2 s realtime, 10.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **103.8 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Confirmed Tier-1 malware catches | **260 releases** (30 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
+| Median CVE publication-to-intake | **1.94 s** (2.15 s p50 to confirmed index) | 428 of 517 CVEs in 24h indexed under 60 s |
+| Indexed advisory corpus | **437,335 CVEs / 781,406 package advisories** | Includes 1,924 CISA KEVs and 297,945 malware advisories |
 <!-- OMG-LIVE-METRICS:END -->
 
 ---
@@ -36,16 +36,7 @@ Automatically synced every 6 hours with releases confirmed by OSV or GHSA adviso
 <!-- OMG-LATEST-CONFIRMED:START -->
 | Package | Ecosystem | Scan time | Detected (UTC) | Third-party advisory | Public receipt |
 | --- | --- | --- | --- | --- | --- |
-| `coinbase_mcp@0.4.0` (4 versions) | pypi | `9.43 ms` | 2026-12-31 02:51 UTC | [MAL-2026-22529](https://osv.dev/vulnerability/MAL-2026-22529) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=pypi&name=coinbase_mcp&version=0.4.0) |
-| `trustwallet_mcp@0.4.0` (4 versions) | pypi | `6.25 ms` | 2026-12-31 02:51 UTC | [MAL-2026-22530](https://osv.dev/vulnerability/MAL-2026-22530) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=pypi&name=trustwallet_mcp&version=0.4.0) |
-| `chain_wallet_mcp@0.4.0` (4 versions) | pypi | `9.68 ms` | 2026-12-31 02:51 UTC | [MAL-2026-22528](https://osv.dev/vulnerability/MAL-2026-22528) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=pypi&name=chain_wallet_mcp&version=0.4.0) |
-| `@yanzzxd/baileys@1.0.1` | npm | `561.1 ms` | 2026-12-31 02:45 UTC | [MAL-2026-22532](https://osv.dev/vulnerability/MAL-2026-22532) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40yanzzxd%2Fbaileys&version=1.0.1) |
-| `@teamx32/baileys@1.3.2` | npm | `281.0 ms` | 2026-12-31 02:17 UTC | [MAL-2026-22531](https://osv.dev/vulnerability/MAL-2026-22531) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=%40teamx32%2Fbaileys&version=1.3.2) |
-| `mcp_wallet@0.3.0` | pypi | `6.77 ms` | 2026-12-31 00:56 UTC | [MAL-2026-22526](https://osv.dev/vulnerability/MAL-2026-22526) | [Timestamped X post](https://x.com/PyRo1121/status/2138439136478720027) |
-| `evm_mcp@0.3.0` | pypi | `6.60 ms` | 2026-12-31 00:56 UTC | [MAL-2026-22524](https://osv.dev/vulnerability/MAL-2026-22524) | [Timestamped X post](https://x.com/PyRo1121/status/2138439198054961216) |
-| `mcp_wallet_kit@0.3.0` | pypi | `7.56 ms` | 2026-12-31 00:48 UTC | [MAL-2026-22527](https://osv.dev/vulnerability/MAL-2026-22527) | [Timestamped X post](https://x.com/PyRo1121/status/2138437244935619050) |
-| `evm_wallet_mcp@0.3.0` | pypi | `19.6 ms` | 2026-12-31 00:47 UTC | [MAL-2026-22525](https://osv.dev/vulnerability/MAL-2026-22525) | [Timestamped X post](https://x.com/PyRo1121/status/2138437055403458832) |
-| `wallet_tools_mcp@0.2.0` | pypi | `9.83 ms` | 2026-12-30 23:20 UTC | [MAL-2026-22523](https://osv.dev/vulnerability/MAL-2026-22523) | [Timestamped X post](https://x.com/PyRo1121/status/2138415087136407835) |
+| `ankitx-helper@1.0.1` (2 versions) | pypi | `7.09 ms` | 2026-12-31 10:52 UTC | [MAL-2026-22537](https://osv.dev/vulnerability/MAL-2026-22537) | [Timestamped X post](https://x.com/PyRo1121/status/2138586816420921382) |
 <!-- OMG-LATEST-CONFIRMED:END -->
 
 ---
