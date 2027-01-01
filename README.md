@@ -15,16 +15,16 @@ Pre-CVE supply-chain malware detection across 52 package ecosystems, sub-second 
 ## Measured production speed
 
 <!-- OMG-LIVE-METRICS:START -->
-Live production telemetry refreshed automatically every 6 hours (last synced **2027-01-01 06:50 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
+Live production telemetry refreshed automatically every 6 hours (last synced **2027-01-01 19:50 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
 
 | Metric | Live measured value | Source and scope |
 | --- | --- | --- |
-| Package archives scanned | **3,739,866** (25,876 in last 60m) | 63 active package ecosystems |
-| Median publish-to-scan latency | **22.3 s** (21.7 s realtime, 17.5 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
-| Average archive scan latency | **103.6 ms** | Full archive unpack, AST/taint, and binary inspection |
-| Confirmed Tier-1 malware catches | **266 releases** (8 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
-| Median CVE publication-to-intake | **2.85 s** (3.04 s p50 to confirmed index) | 392 of 484 CVEs in 24h indexed under 60 s |
-| Indexed advisory corpus | **437,484 CVEs / 781,567 package advisories** | Includes 1,924 CISA KEVs and 297,960 malware advisories |
+| Package archives scanned | **4,017,900** (26,112 in last 60m) | 63 active package ecosystems |
+| Median publish-to-scan latency | **23.0 s** (20.5 s realtime, 29.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **146.1 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Confirmed Tier-1 malware catches | **272 releases** (9 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
+| Median CVE publication-to-intake | **2.04 s** (2.27 s p50 to confirmed index) | 266 of 304 CVEs in 24h indexed under 60 s |
+| Indexed advisory corpus | **437,637 CVEs / 781,862 package advisories** | Includes 1,927 CISA KEVs and 297,970 malware advisories |
 <!-- OMG-LIVE-METRICS:END -->
 
 ---
@@ -36,13 +36,14 @@ Automatically synced every 6 hours with releases confirmed by OSV or GHSA adviso
 <!-- OMG-LATEST-CONFIRMED:START -->
 | Package | Ecosystem | Scan time | Detected (UTC) | Third-party advisory | Public receipt |
 | --- | --- | --- | --- | --- | --- |
-| `@teamx32/baileys@1.3.3` (2 versions) | npm | `428.4 ms` | 2027-01-01 05:45 UTC | [MAL-2026-22531](https://osv.dev/vulnerability/MAL-2026-22531) | [Timestamped X post](https://x.com/PyRo1121/status/2138882441897001263) |
+| `cryptonia@0.0.1` | pypi | `629.2 ms` | 2027-01-01 16:42 UTC | [MAL-2027-8](https://osv.dev/vulnerability/MAL-2027-8) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=pypi&name=cryptonia&version=0.0.1) |
+| `voidx-helper@1.0.0` | pypi | `5.71 ms` | 2027-01-01 16:08 UTC | [MAL-2027-9](https://osv.dev/vulnerability/MAL-2027-9) | [Timestamped X post](https://x.com/PyRo1121/status/2139031036336173180) |
+| `kryptonia@0.1.0` | npm | `72.3 ms` | 2027-01-01 14:22 UTC | [MAL-2027-7](https://osv.dev/vulnerability/MAL-2027-7) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=kryptonia&version=0.1.0) |
+| `mayx-blog@0.0.0-gab12cbe` | npm | `192.0 ms` | 2027-01-01 13:47 UTC | [GHSA-gmwr-j73c-6xw3](https://osv.dev/vulnerability/GHSA-gmwr-j73c-6xw3) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=mayx-blog&version=0.0.0-gab12cbe) |
+| `cryptonia@0.1.0` | npm | `154.3 ms` | 2027-01-01 13:17 UTC | [MAL-2027-6](https://osv.dev/vulnerability/MAL-2027-6) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=cryptonia&version=0.1.0) |
 | `nb-micromamba-kernels@99.0.0` | pypi | `5.40 ms` | 2027-01-01 02:23 UTC | [MAL-2027-3](https://osv.dev/vulnerability/MAL-2027-3) | [Timestamped X post](https://x.com/PyRo1121/status/2138823391469793680) |
 | `vite-plugin-asset-stamp@1.0.1` (2 versions) | npm | `6.70 ms` | 2026-12-31 22:18 UTC | [MAL-2027-2](https://osv.dev/vulnerability/MAL-2027-2) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=vite-plugin-asset-stamp&version=1.0.1) |
 | `chatly-sdk@3.1.0` | npm | `372.3 ms` | 2026-12-31 17:02 UTC | [GHSA-2jcw-6jv3-39qf](https://osv.dev/vulnerability/GHSA-2jcw-6jv3-39qf) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=chatly-sdk&version=3.1.0) |
-| `@rosyn/whats@0.1.12` (2 versions) | npm | `178.3 ms` | 2026-12-31 11:06 UTC | [MAL-2026-22481](https://osv.dev/vulnerability/MAL-2026-22481) | [Timestamped X post](https://x.com/PyRo1121/status/2138454531877081554) |
-| `ankitx-helper@1.0.1` (2 versions) | pypi | `7.09 ms` | 2026-12-31 10:52 UTC | [MAL-2026-22537](https://osv.dev/vulnerability/MAL-2026-22537) | [Timestamped X post](https://x.com/PyRo1121/status/2138586816420921382) |
-| `@pasqua-dev/baileys@2.1.3` (2 versions) | npm | `82.1 ms` | 2026-12-31 09:02 UTC | [MAL-2026-22456](https://osv.dev/vulnerability/MAL-2026-22456) | [Timestamped X post](https://x.com/PyRo1121/status/2137998576957456744) |
 <!-- OMG-LATEST-CONFIRMED:END -->
 
 ---
