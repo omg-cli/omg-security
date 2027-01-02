@@ -5,16 +5,16 @@ Every performance metric published by OMG Security is backed by live production 
 ## Live rolling telemetry
 
 <!-- OMG-LIVE-METRICS:START -->
-Live production telemetry refreshed automatically every 6 hours (last synced **2027-01-01 19:50 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
+Live production telemetry refreshed automatically every 6 hours (last synced **2027-01-02 06:07 UTC**). Verify live numbers at [`/api/v1/firehose/live`](https://security.getomg.dev/api/v1/firehose/live) and [`/api/v1/metrics`](https://security.getomg.dev/api/v1/metrics).
 
 | Metric | Live measured value | Source and scope |
 | --- | --- | --- |
-| Package archives scanned | **4,017,900** (26,112 in last 60m) | 63 active package ecosystems |
-| Median publish-to-scan latency | **23.0 s** (20.5 s realtime, 29.0 s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
-| Average archive scan latency | **146.1 ms** | Full archive unpack, AST/taint, and binary inspection |
-| Confirmed Tier-1 malware catches | **272 releases** (9 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
-| Median CVE publication-to-intake | **2.04 s** (2.27 s p50 to confirmed index) | 266 of 304 CVEs in 24h indexed under 60 s |
-| Indexed advisory corpus | **437,637 CVEs / 781,862 package advisories** | Includes 1,927 CISA KEVs and 297,970 malware advisories |
+| Package archives scanned | **4,161,599** (21,635 in last 60m) | 63 active package ecosystems |
+| Median publish-to-scan latency | **28.4 s** (28.0 s realtime, 3m 36s batched) | Zero-storage Rust AST, taint, and YARA-X firehose |
+| Average archive scan latency | **126.5 ms** | Full archive unpack, AST/taint, and binary inspection |
+| Confirmed Tier-1 malware catches | **273 releases** (7 in last 24h) | Pre-advisory catches plus OSV and GHSA confirmations |
+| Median CVE publication-to-intake | **2.42 s** (2.54 s p50 to confirmed index) | 180 of 242 CVEs in 24h indexed under 60 s |
+| Indexed advisory corpus | **437,722 CVEs / 781,930 package advisories** | Includes 1,927 CISA KEVs and 297,973 malware advisories |
 <!-- OMG-LIVE-METRICS:END -->
 
 ## Latest OSV and GHSA confirmed catches
@@ -22,6 +22,7 @@ Live production telemetry refreshed automatically every 6 hours (last synced **2
 <!-- OMG-LATEST-CONFIRMED:START -->
 | Package | Ecosystem | Scan time | Detected (UTC) | Third-party advisory | Public receipt |
 | --- | --- | --- | --- | --- | --- |
+| `amazon-payment-services@0.0.2` | npm | `7.19 ms` | 2027-01-01 23:12 UTC | [MAL-2027-12](https://osv.dev/vulnerability/MAL-2027-12) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=amazon-payment-services&version=0.0.2) |
 | `cryptonia@0.0.1` | pypi | `629.2 ms` | 2027-01-01 16:42 UTC | [MAL-2027-8](https://osv.dev/vulnerability/MAL-2027-8) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=pypi&name=cryptonia&version=0.0.1) |
 | `voidx-helper@1.0.0` | pypi | `5.71 ms` | 2027-01-01 16:08 UTC | [MAL-2027-9](https://osv.dev/vulnerability/MAL-2027-9) | [Timestamped X post](https://x.com/PyRo1121/status/2139031036336173180) |
 | `kryptonia@0.1.0` | npm | `72.3 ms` | 2027-01-01 14:22 UTC | [MAL-2027-7](https://osv.dev/vulnerability/MAL-2027-7) | [Live API check](https://security.getomg.dev/api/v1/packages/check?ecosystem=npm&name=kryptonia&version=0.1.0) |
